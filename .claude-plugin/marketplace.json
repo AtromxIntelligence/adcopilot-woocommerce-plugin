@@ -1,0 +1,16 @@
+{
+  "name": "adcopilot-woocommerce-plugin",
+  "description": "AdCopilot for WooCommerce®: your store's sales, refunds, recorded order sources and best sellers, read only, beside your Google Ads spend for reporting. Made by Atromx Intelligence, not by Automattic or WooCommerce.",
+  "owner": {
+    "name": "Atromx Intelligence",
+    "url": "https://adcopilot.cloud"
+  },
+  "plugins": [
+    {
+      "name": "adcopilot-woocommerce",
+      "source": "./",
+      "description": "Reads the WooCommerce® store you connect, read only: sales after refunds, refunds, recent orders with the source your store recorded, revenue by that source and best-selling products, and sets store revenue beside Google Ads spend for reporting. It changes nothing in your store.",
+      "category": "Marketing"
+    }
+  ]
+}

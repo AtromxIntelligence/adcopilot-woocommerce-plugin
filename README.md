@@ -1,0 +1,150 @@
+# AdCopilot for WooCommerce®
+
+WooCommerce® store revenue in your AI client, through AdCopilot. This plugin gives
+Claude the steps to read the WooCommerce store you connect, read only, and to set
+its revenue beside your Google Ads spend as a revenue-to-spend ratio for
+reporting. It works through two connectors: the AdCopilot connector, which reaches
+your Google products, and a WooCommerce connector, which reads your store.
+
+Made by Atromx Intelligence (https://adcopilot.cloud). Not affiliated with or endorsed by Automattic Inc. WooCommerce® and its associated designs are trademarks of Automattic Inc. Not related to other products named AdCopilot.
+
+## What it does today
+
+- **Reads your WooCommerce store, read only** (`woo_get_context`, `woo_stores`,
+  `woo_store_status`): which store is connected, its currency and time zone, its
+  WooCommerce version, and whether its orders carry a recorded source.
+- **Reports what the store sold** (`woo_revenue_summary`, `woo_refunds`,
+  `woo_top_products`, `woo_list_orders`): sales after refunds for a period, one
+  total per currency, beside WooCommerce's own sales report; refunds; the
+  best-selling products by units; and the latest orders with their amount,
+  status, date and the source the store recorded.
+- **Groups revenue by the source the store recorded** (`woo_revenue_by_source`):
+  WooCommerce's own record of the visit before each order, by source type,
+  `utm_source`, `utm_medium` or `utm_campaign`, with a count of the orders that
+  have no recorded source.
+- **Sets store revenue beside Google Ads spend** for the same dates
+  (`get_org_context` and `performance_report` on the AdCopilot connector): two
+  figures from two systems, each named, and a revenue-to-spend ratio for
+  reporting. The two are never added together.
+
+## What it does not read
+
+Every skill and command opens with this, once:
+
+> Today this plugin reads the WooCommerce store you connect, read only: sales after refunds, refunds, the latest orders with the source your store recorded for each, revenue by that source, best-selling products and the store's settings. It never reads a buyer's name, address, email or phone number. It sets your store's revenue beside your Google Ads spend only as a revenue-to-spend ratio for reporting. It changes nothing in your store or in Google Ads.
+
+From the store it never asks for a buyer's name, address, email, phone number or
+IP address, an order's notes, or its payment link or transaction id. Of an order's
+line items it reads only how many items there are, and of its payment only the
+payment method. Amounts are the store's own, in its own currencies, never
+converted. Dates are the store's, in its time zone. The source on an order is
+WooCommerce's own last-click record of the visit before the order (WooCommerce 8.5
+and later), not a measurement of AdCopilot's and not proof that an ad caused a
+sale.
+
+## Plans
+
+The plugin is free (MIT). The AdCopilot connector is a hosted service.
+
+Reading a WooCommerce store is not part of the Free plan. The WooCommerce
+connector's own answer says what your workspace's plan includes.
+
+## Install
+
+**Claude on the web, Cowork and the desktop app.** Open Customize, then Plugins,
+search for AdCopilot for WooCommerce, and Add it. Then open the plugin's
+Connectors tab, Connect `adcopilot` and `woo`, and sign in to each.
+
+**Claude Code.** Run `/plugin marketplace add AtromxIntelligence/adcopilot-woocommerce-plugin`,
+then `/plugin install adcopilot-woocommerce@adcopilot-woocommerce-plugin`, then
+`/mcp` to sign in to `adcopilot` and to `woo`, which Claude Code shows as
+`plugin:adcopilot-woocommerce:woo`.
+
+**Then, once,** connect Google Ads in AdCopilot at https://app.adcopilot.cloud,
+and connect your store: the `setup` command gives you the link. Your store needs
+an https address, WordPress permalinks that are not set to Plain, and a host that
+passes the Authorization header through to WordPress. The store asks you, on its
+own page, to approve a read-only key for AdCopilot. Approve it only for a connect
+you started yourself.
+
+## Already use another AdCopilot plugin?
+
+The `adcopilot` connector is one connector and one AdCopilot account, whichever
+AdCopilot plugins you add. Every AdCopilot plugin points at the same address for
+it, so your AI client treats them as one connector. In Claude Code, `/mcp` shows
+it once, under whichever AdCopilot plugin loaded first, and the sign-in belongs to
+that entry. If Claude asks you to sign in again after you add or remove an
+AdCopilot plugin, run `/mcp` and sign in once. The `woo` connector belongs to this
+plugin and has its own sign-in.
+
+## What you get
+
+Two commands. `setup` checks both sign-ins and says what is connected, and
+`revenue` follows the `store-revenue` skill. In Claude Code they are named
+`/adcopilot-woocommerce:setup` and `/adcopilot-woocommerce:revenue`.
+
+Three skills. `store-connect` connects your store and passes on the link, the plan
+line and any reconnect reason exactly as the WooCommerce connector sends them; it
+also says what your store needs and where the key lives on it. `store-revenue`
+reports what the store sold, its refunds and its best sellers.
+`store-revenue-vs-spend` sets the store's revenue beside your Google Ads spend for
+the same dates. Every skill that uses a tool starts with its connector's first
+call, `get_org_context` or `woo_get_context`.
+
+Every figure it shows from the store is the store's, and every figure from Google
+Ads is Google's. A figure you give it is labelled as yours.
+
+## Example prompts
+
+- "How much did my WooCommerce store sell last month after refunds?"
+- "Which products sold the most units in the last 30 days?"
+- "Show my latest orders and where each one came from."
+- "Group my store's revenue by the source WooCommerce recorded."
+- "Set my store's revenue beside my Google Ads spend for last week."
+
+## What it will not do
+
+- Change anything in your store. The WooCommerce connector only reads.
+- Read buyers' names, addresses, emails or phone numbers.
+- Add store figures to Google figures, convert currencies, or call the ratio
+  attribution or a return on the ads. It never says an ad caused a sale.
+- Save store figures in AdCopilot, or pass them to another AdCopilot tool.
+- Change anything in Google Ads, or delete anything.
+- Read more than one store per person, the codes shoppers enter at checkout, or
+  stock levels.
+
+## Data
+
+The plugin is instructions only: it runs no code and sends nothing anywhere itself. The AdCopilot connector at mcp.adcopilot.cloud reads and, on your yes, writes your Google products through Google's APIs with your Google sign-in.
+
+The WooCommerce connector at mcp.adcopilot.cloud/woocommerce/mcp reads your store
+with a read-only key that you approve on the store's own page, and changes nothing
+in the store. AdCopilot keeps the key and your store's address, name, currency and
+time zone, encrypted, and a 180-day log of which tool ran, with no order data in
+it. It keeps no orders and no results. Every 6 days, on its own, it checks that
+the key still works. One store per person for now: connecting another store
+replaces this one. Disconnecting in AdCopilot deletes the key AdCopilot holds at
+once. To remove the key from your store too, delete "AdCopilot - API" (followed by
+the date it was made) under WooCommerce > Settings > Advanced > REST API.
+AdCopilot is AI-powered: your AI assistant is made by a separate company, and its
+terms and your settings there decide how long it keeps what it is sent. What it
+says from store results may be wrong, so check it before you act on it. AdCopilot
+does not train AI models on store data.
+
+Privacy policy: https://adcopilot.cloud/privacy. Terms:
+https://adcopilot.cloud/terms. Documentation: https://adcopilot.cloud/docs/.
+
+## Support
+
+Open an issue at https://github.com/AtromxIntelligence/adcopilot-woocommerce-plugin/issues,
+or write to support@adcopilot.cloud.
+
+To report a security problem, write to support@adcopilot.cloud rather than opening a public issue.
+
+## Version
+
+**0.1.0 (2026-11-15, written against AdCopilot PUSH-RELEASE, live since PUSH-DATE)**: the first release. The `woo` connector at https://mcp.adcopilot.cloud/woocommerce/mcp beside `adcopilot`, with eight reads of your store, all read only. Three skills, `store-connect`, `store-revenue` and `store-revenue-vs-spend`, and two commands, `setup` and `revenue`. WooCommerce's pages were read on 27 October 2026.
+
+## Licence
+
+MIT. See the LICENSE file.
