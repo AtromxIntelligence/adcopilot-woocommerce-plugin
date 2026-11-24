@@ -13,11 +13,15 @@ Made by Atromx Intelligence (https://adcopilot.cloud). Not affiliated with or en
 - **Reads your WooCommerce store, read only** (`woo_get_context`, `woo_stores`,
   `woo_store_status`): which store is connected, its currency and time zone, its
   WooCommerce version, and whether its orders carry a recorded source.
-- **Reports what the store sold** (`woo_revenue_summary`, `woo_refunds`,
-  `woo_top_products`, `woo_list_orders`): sales after refunds for a period, one
-  total per currency, beside WooCommerce's own sales report; refunds; the
-  best-selling products by units; and the latest orders with their amount,
-  status, date and the source the store recorded.
+- **Reports what the store sold** (`woo_revenue_summary`, `woo_revenue_daily`,
+  `woo_refunds`, `woo_top_products`, `woo_list_orders`): sales after refunds for a
+  period, one total per currency, beside WooCommerce's own sales report; the same
+  sales day by day; refunds; the best-selling products by units; and the latest
+  orders with their amount, status, date and the source the store recorded.
+- **Checks checkout codes and stock** (`woo_coupons`, `woo_low_stock`): whether a
+  code shoppers enter at checkout was used, by how many orders, what they came to
+  and how much it took off; and the published products that are out of stock, on
+  backorder or low, best sellers first.
 - **Groups revenue by the source the store recorded** (`woo_revenue_by_source`):
   WooCommerce's own record of the visit before each order, by source type,
   `utm_source`, `utm_medium` or `utm_campaign`, with a count of the orders that
@@ -31,12 +35,14 @@ Made by Atromx Intelligence (https://adcopilot.cloud). Not affiliated with or en
 
 Every skill and command opens with this, once:
 
-> Today this plugin reads the WooCommerce store you connect, read only: sales after refunds, refunds, the latest orders with the source your store recorded for each, revenue by that source, best-selling products and the store's settings. It never reads a buyer's name, address, email or phone number. It sets your store's revenue beside your Google Ads spend only as a revenue-to-spend ratio for reporting. It changes nothing in your store or in Google Ads.
+> Today this plugin reads the WooCommerce store you connect, read only: sales after refunds, also day by day, refunds, the latest orders with the source your store recorded for each, revenue by that source, the checkout codes your orders used, best-selling products, products that are low or out of stock, and the store's settings. It never reads a buyer's name, address or phone number, and never shows a buyer's email. It sets your store's revenue beside your Google Ads spend only as a revenue-to-spend ratio for reporting. It changes nothing in your store or in Google Ads.
 
-From the store it never asks for a buyer's name, address, email, phone number or
-IP address, an order's notes, or its payment link or transaction id. Of an order's
-line items it reads only how many items there are, and of its payment only the
-payment method. Amounts are the store's own, in its own currencies, never
+From the store it never asks for a buyer's name, address, phone number or IP
+address, an order's notes, or its payment link or transaction id. It checks
+whether a checkout code is limited to certain buyers' emails, but never keeps or
+shows those emails. Of an order's line items it reads only how many items there are,
+and of its payment only the payment method. Amounts are the store's own, in its
+own currencies, never
 converted. Dates are the store's, in its time zone. The source on an order is
 WooCommerce's own last-click record of the visit before the order (WooCommerce 8.5
 and later), not a measurement of AdCopilot's and not proof that an ad caused a
@@ -86,7 +92,8 @@ Two commands. `setup` checks both sign-ins and says what is connected, and
 Three skills. `store-connect` connects your store and passes on the link, the plan
 line and any reconnect reason exactly as the WooCommerce connector sends them; it
 also says what your store needs and where the key lives on it. `store-revenue`
-reports what the store sold, its refunds and its best sellers.
+reports what the store sold, also day by day, its refunds, its best sellers, the
+checkout codes its orders used and the products that are low or out of stock.
 `store-revenue-vs-spend` sets the store's revenue beside your Google Ads spend for
 the same dates. Every skill that uses a tool starts with its connector's first
 call, `get_org_context` or `woo_get_context`.
@@ -100,18 +107,20 @@ Ads is Google's. A figure you give it is labelled as yours.
 - "Which products sold the most units in the last 30 days?"
 - "Show my latest orders and where each one came from."
 - "Group my store's revenue by the source WooCommerce recorded."
+- "Show my store's sales day by day for the last two weeks."
+- "Did the checkout code in my ads get used last week, and what did those orders come to?"
+- "Which of my products are out of stock or running low?"
 - "Set my store's revenue beside my Google Ads spend for last week."
 
 ## What it will not do
 
 - Change anything in your store. The WooCommerce connector only reads.
-- Read buyers' names, addresses, emails or phone numbers.
+- Read buyers' names, addresses or phone numbers, or show a buyer's email.
 - Add store figures to Google figures, convert currencies, or call the ratio
   attribution or a return on the ads. It never says an ad caused a sale.
 - Save store figures in AdCopilot, or pass them to another AdCopilot tool.
 - Change anything in Google Ads, or delete anything.
-- Read more than one store per person, the codes shoppers enter at checkout, or
-  stock levels.
+- Read more than one store per person.
 
 ## Data
 
@@ -124,8 +133,10 @@ time zone, encrypted, and a 180-day log of which tool ran, with no order data in
 it. It keeps no orders and no results. Every 6 days, on its own, it checks that
 the key still works. One store per person for now: connecting another store
 replaces this one. Disconnecting in AdCopilot deletes the key AdCopilot holds at
-once. To remove the key from your store too, delete "AdCopilot - API" (followed by
-the date it was made) under WooCommerce > Settings > Advanced > REST API.
+once. A copy can still be read from AdCopilot's backups for up to 14 days; after
+that, no backup copy can be read. To remove the key from your store too, delete
+"AdCopilot - API" (followed by the date it was made) under
+WooCommerce > Settings > Advanced > REST API.
 AdCopilot is AI-powered: your AI assistant is made by a separate company, and its
 terms and your settings there decide how long it keeps what it is sent. What it
 says from store results may be wrong, so check it before you act on it. AdCopilot
@@ -143,7 +154,7 @@ To report a security problem, write to support@adcopilot.cloud rather than openi
 
 ## Version
 
-**0.1.0 (2026-11-15, written against AdCopilot PUSH-RELEASE, live since PUSH-DATE)**: the first release. The `woo` connector at https://mcp.adcopilot.cloud/woocommerce/mcp beside `adcopilot`, with eight reads of your store, all read only. Three skills, `store-connect`, `store-revenue` and `store-revenue-vs-spend`, and two commands, `setup` and `revenue`. WooCommerce's pages were read on 27 October 2026.
+**0.1.0 (2026-11-25, written against AdCopilot v2.46.44)**: the first release. The `woo` connector at https://mcp.adcopilot.cloud/woocommerce/mcp beside `adcopilot`, with eleven tools, all read only. Three skills, `store-connect`, `store-revenue` and `store-revenue-vs-spend`, and two commands, `setup` and `revenue`. WooCommerce's pages were read on 27 October 2026.
 
 ## Licence
 

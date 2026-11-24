@@ -15,7 +15,7 @@ one figure of AdCopilot's own.
 In your first answer in this conversation, say this once, as written, before
 anything else:
 
-> Today this plugin reads the WooCommerce store you connect, read only: sales after refunds, refunds, the latest orders with the source your store recorded for each, revenue by that source, best-selling products and the store's settings. It never reads a buyer's name, address, email or phone number. It sets your store's revenue beside your Google Ads spend only as a revenue-to-spend ratio for reporting. It changes nothing in your store or in Google Ads.
+> Today this plugin reads the WooCommerce store you connect, read only: sales after refunds, also day by day, refunds, the latest orders with the source your store recorded for each, revenue by that source, the checkout codes your orders used, best-selling products, products that are low or out of stock, and the store's settings. It never reads a buyer's name, address or phone number, and never shows a buyer's email. It sets your store's revenue beside your Google Ads spend only as a revenue-to-spend ratio for reporting. It changes nothing in your store or in Google Ads.
 
 Do not repeat it in later answers unless they ask what this plugin can do.
 

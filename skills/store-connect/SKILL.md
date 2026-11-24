@@ -17,7 +17,7 @@ client.
 In your first answer in this conversation, say this once, as written, before
 anything else:
 
-> Today this plugin reads the WooCommerce store you connect, read only: sales after refunds, refunds, the latest orders with the source your store recorded for each, revenue by that source, best-selling products and the store's settings. It never reads a buyer's name, address, email or phone number. It sets your store's revenue beside your Google Ads spend only as a revenue-to-spend ratio for reporting. It changes nothing in your store or in Google Ads.
+> Today this plugin reads the WooCommerce store you connect, read only: sales after refunds, also day by day, refunds, the latest orders with the source your store recorded for each, revenue by that source, the checkout codes your orders used, best-selling products, products that are low or out of stock, and the store's settings. It never reads a buyer's name, address or phone number, and never shows a buyer's email. It sets your store's revenue beside your Google Ads spend only as a revenue-to-spend ratio for reporting. It changes nothing in your store or in Google Ads.
 
 Do not repeat it in later answers unless they ask what this plugin can do.
 
@@ -99,18 +99,21 @@ again, and it is removed if it is not.
 Say it in plain words when the customer asks, and nothing beyond it. AdCopilot's
 connect page is the full text.
 
-- AdCopilot reads order amounts, refunds, the source the store recorded, top
-  sellers and the store's settings, each time the customer or their AI assistant
-  asks, tasks they schedule included. Every 6 days, on its own, it checks that the
-  key still works.
-- It never asks the store for buyers' names, addresses, emails or phone numbers.
+- AdCopilot reads order amounts, refunds, the source the store recorded, the
+  checkout codes used, top sellers, product stock and the store's settings, each
+  time the customer or their AI assistant asks, tasks they schedule included.
+  Every 6 days, on its own, it checks that the key still works.
+- It never asks the store for buyers' names, addresses or phone numbers. It
+  checks whether a checkout code is limited to certain buyers' emails, but never
+  keeps or shows those emails.
 - It keeps the key and the store's address, name, currency and time zone,
   encrypted, and a 180-day log of which tool ran, with no order data in it. It
   keeps no orders and no results.
 - One store per person for now. Connecting another store replaces this one.
 - Disconnecting on the AdCopilot dashboard deletes the key AdCopilot holds at
-  once. To remove the key from the store too, delete it under WooCommerce >
-  Settings > Advanced > REST API.
+  once. A copy can still be read from AdCopilot's backups for up to 14 days;
+  after that, no backup copy can be read. To remove the key from the store too,
+  delete it under WooCommerce > Settings > Advanced > REST API.
 
 AdCopilot is AI-powered: what your AI assistant says from store results is AI-generated and may be wrong, so check it before you act on it. AdCopilot does not train AI models on store data. Report a harmful or wrong answer to support@adcopilot.cloud.
 

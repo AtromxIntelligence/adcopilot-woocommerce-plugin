@@ -1,7 +1,7 @@
 {
   "name": "adcopilot-woocommerce",
   "version": "0.1.0",
-  "description": "WooCommerce® store revenue in your AI client, through AdCopilot. Today it reads the WooCommerce store you connect, read only: sales after refunds, refunds, the latest orders with the source your store recorded for each, revenue by that source, best-selling products and the store's settings. It never reads a buyer's name, address, email or phone number. It can set your store's revenue beside your Google Ads spend as a revenue-to-spend ratio for reporting. It changes nothing in your store or in Google Ads. Made by Atromx Intelligence, not by Automattic or WooCommerce.",
+  "description": "WooCommerce® store revenue in your AI client, through AdCopilot. Today it reads the WooCommerce store you connect, read only: sales after refunds, also day by day, refunds, recent orders with the source your store recorded, revenue by that source, checkout codes used, best sellers, low stock and the store's settings. It never reads a buyer's name, address or phone number, and never shows a buyer's email. It can set your store's revenue beside your Google Ads spend as a revenue-to-spend ratio for reporting. It changes nothing in your store or in Google Ads. Made by Atromx Intelligence, not by Automattic or WooCommerce.",
   "author": {
     "name": "Atromx Intelligence",
     "url": "https://adcopilot.cloud"
@@ -20,6 +20,8 @@
     "orders",
     "refunds",
     "best-sellers",
+    "daily-revenue",
+    "low-stock",
     "utm",
     "revenue-reporting",
     "google-ads",
