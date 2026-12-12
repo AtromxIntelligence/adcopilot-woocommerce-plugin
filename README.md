@@ -52,8 +52,10 @@ sale.
 
 The plugin is free (MIT). The AdCopilot connector is a hosted service.
 
-Reading a WooCommerce store is not part of the Free plan. The WooCommerce
-connector's own answer says what your workspace's plan includes.
+Reading a WooCommerce store is not part of the Free plan. On Free, the
+workspace owner can try it free for 5 days, once, where its page or the Billing
+page offers one. The WooCommerce connector's own answer says what your
+workspace's plan includes.
 
 ## Install
 
@@ -119,12 +121,13 @@ Ads is Google's. A figure you give it is labelled as yours.
 - Add store figures to Google figures, convert currencies, or call the ratio
   attribution or a return on the ads. It never says an ad caused a sale.
 - Save store figures in AdCopilot, or pass them to another AdCopilot tool.
-- Change anything in Google Ads, or delete anything.
+- Change anything in Google Ads, or delete anything: its skills and commands
+  only read.
 - Read more than one store per person.
 
 ## Data
 
-The plugin is instructions only: it runs no code and sends nothing anywhere itself. The AdCopilot connector at mcp.adcopilot.cloud reads and, on your yes, writes your Google products through Google's APIs with your Google sign-in.
+The plugin is instructions only: it runs no code and sends nothing anywhere itself. The AdCopilot connector at mcp.adcopilot.cloud reads and, when you ask, writes your Google products through Google's APIs with your Google sign-in. AdCopilot proposes each change first. For a hard stop, set your AI client to ask before AdCopilot's write tools: Needs approval in Claude; in Cursor, set the run mode to Allowlist and keep them off the allowlist (Cursor's cloud agents never ask).
 
 The WooCommerce connector at mcp.adcopilot.cloud/woocommerce/mcp reads your store
 with a read-only key that you approve on the store's own page, and changes nothing
