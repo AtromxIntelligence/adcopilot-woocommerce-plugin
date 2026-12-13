@@ -61,19 +61,21 @@ workspace's plan includes.
 
 **Claude on the web, Cowork and the desktop app.** Open Customize, then Plugins,
 search for AdCopilot for WooCommerce, and Add it. Then open the plugin's
-Connectors tab, Connect `adcopilot` and `woo`, and sign in to each.
+Connectors tab, Connect `woo` and sign in. Connect `adcopilot` too only if you
+also use Google Ads.
 
 **Claude Code.** Run `/plugin marketplace add AtromxIntelligence/adcopilot-woocommerce-plugin`,
 then `/plugin install adcopilot-woocommerce@adcopilot-woocommerce-plugin`, then
-`/mcp` to sign in to `adcopilot` and to `woo`, which Claude Code shows as
-`plugin:adcopilot-woocommerce:woo`.
+`/mcp` to sign in to `woo`, which Claude Code shows as
+`plugin:adcopilot-woocommerce:woo`. Sign in to `adcopilot` too only if you also
+use Google Ads.
 
-**Then, once,** connect Google Ads in AdCopilot at https://app.adcopilot.cloud,
-and connect your store: the `setup` command gives you the link. Your store needs
-an https address, WordPress permalinks that are not set to Plain, and a host that
-passes the Authorization header through to WordPress. The store asks you, on its
-own page, to approve a read-only key for AdCopilot. Approve it only for a connect
-you started yourself.
+**Then, once,** connect your store: the `setup` command gives you the link. Your
+store needs an https address, WordPress permalinks that are not set to Plain, and
+a host that passes the Authorization header through to WordPress. The store asks
+you, on its own page, to approve a read-only key for AdCopilot. Approve it only
+for a connect you started yourself. If you also use Google Ads, connect it in
+AdCopilot at https://app.adcopilot.cloud.
 
 ## Already use another AdCopilot plugin?
 

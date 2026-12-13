@@ -44,8 +44,10 @@ sentence it gives you.
   words and give `connect_url` exactly as sent.
 - `upgrade_plan`: pass on `plan_line` exactly as sent, word for word, and add
   nothing of your own: no price, no plan name, no rule.
-- `switch_on_accounts`: the store is connected, but it is not switched on yet. The
-  workspace owner switches it on in AdCopilot. When the answer has `accounts_url`,
+- `switch_on_accounts`: the store is connected, but it is not switched on yet. A
+  store switches on by itself when it is connected, if the plan allows it. If it
+  is off, the customer can switch it on in AdCopilot: an owner or a member can
+  switch on a store they connected themselves. When the answer has `accounts_url`,
   give it exactly as sent; otherwise say `https://app.adcopilot.cloud`.
 - `suspended`: pass on `suspended_line` exactly as sent, and no more.
 - `not_available`: say that WooCommerce is not available for this workspace, and no
