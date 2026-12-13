@@ -21,10 +21,11 @@ Do not repeat it in later answers unless they ask what this plugin can do.
 
 ## Start
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-woocommerce/0.1.0"`,
-before any other tool of the `adcopilot` connector, and `woo_get_context` with the
-same `source`, before any other tool of the `woo` connector. Send `source` exactly
-as written. This plugin schedules nothing. In a run started by a scheduled task
+Call `woo_get_context` with `source: "claude-plugin/adcopilot-woocommerce/0.1.0"`,
+before any other tool of the `woo` connector, and `get_org_context` with the
+same `source`, before any other tool of the `adcopilot` connector, which this
+skill needs for the Google Ads side. Send `source` exactly as written. This
+plugin schedules nothing. In a run started by a scheduled task
 with nobody there to answer, send `source: "claude-scheduled"` instead and change
 nothing.
 
@@ -40,7 +41,10 @@ customer; mention anything else they name in one line at the end.
   (`manager` true: a manager account has no campaigns of its own); if there are
   several, ask which one, by the name Google Ads shows. If Google Ads is not
   connected, say what connecting it unlocks in the words of its `unlocks` field,
-  give the link `get_org_context` returns, and give no spend figure.
+  give the link `get_org_context` returns, and give no spend figure. If
+  `get_org_context` cannot be called, the `adcopilot` sign-in is not done: say
+  plainly that the Google Ads side needs it, give the sign-in steps for the
+  client in use (the `setup` command lists them), and give no spend figure.
 
 ## What to read
 
