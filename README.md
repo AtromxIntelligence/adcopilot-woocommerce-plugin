@@ -159,6 +159,8 @@ To report a security problem, write to support@adcopilot.cloud rather than openi
 
 ## Version
 
+**0.1.1 (2026-12-18)**: wording only. Sign in to `woo` first: this README, the `setup` command and the skills put the store's connector first, and the `adcopilot` sign-in only if you also use Google Ads. `store-revenue-vs-spend` calls `woo_get_context` first and says its Google Ads side needs that sign-in, and a store switches on by itself when it is connected, if the plan allows it. The older approval wording is gone. What the connectors do is unchanged.
+
 **0.1.0 (2026-11-25, written against AdCopilot v2.46.44)**: the first release. The `woo` connector at https://mcp.adcopilot.cloud/woocommerce/mcp beside `adcopilot`, with eleven tools, all read only. Three skills, `store-connect`, `store-revenue` and `store-revenue-vs-spend`, and two commands, `setup` and `revenue`. WooCommerce's pages were read on 27 October 2026.
 
 ## Licence

@@ -12,7 +12,7 @@ WooCommerce store, and `adcopilot` for Google Ads, needed only if the customer
 also uses Google Ads.
 
 Then call `woo_get_context` with
-`source: "claude-plugin/adcopilot-woocommerce/0.1.0"`, before any other tool of the
+`source: "claude-plugin/adcopilot-woocommerce/0.1.1"`, before any other tool of the
 `woo` connector, and `get_org_context` with the same `source`, before any other
 tool of the `adcopilot` connector. Send `source` exactly as written. This plugin
 schedules nothing. In a run started by a scheduled task with nobody there to

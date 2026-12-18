@@ -24,7 +24,7 @@ Do not repeat it in later answers unless they ask what this plugin can do.
 ## Start
 
 Call `woo_get_context` first, before any other WooCommerce tool, with
-`source: "claude-plugin/adcopilot-woocommerce/0.1.0"`. Send `source` exactly as
+`source: "claude-plugin/adcopilot-woocommerce/0.1.1"`. Send `source` exactly as
 written. This plugin schedules nothing. In a run started by a scheduled task with
 nobody there to answer, send `source: "claude-scheduled"` instead and change
 nothing. It reads AdCopilot's own records, never the store, and is never counted
