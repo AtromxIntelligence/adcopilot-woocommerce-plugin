@@ -5,14 +5,15 @@ description: Check the AdCopilot sign-in for your WooCommerce store and, if you 
 In your first answer in this conversation, say this once, as written, before
 anything else:
 
-> Today this plugin reads the WooCommerce store you connect, read only: sales after refunds, also day by day, refunds, the latest orders with the source your store recorded for each, revenue by that source, the checkout codes your orders used, best-selling products, products that are low or out of stock, and the store's settings. It never reads a buyer's name, address or phone number, and never shows a buyer's email. It sets your store's revenue beside your Google Ads spend only as a revenue-to-spend ratio for reporting. It changes nothing in your store or in Google Ads.
+> Today this plugin reads the WooCommerce store you connect: sales after refunds, also day by day, refunds, the latest orders with the source your store recorded for each, revenue by that source, the checkout codes your orders used, best-selling products, products that are low or out of stock, and the store's settings. It never reads a buyer's name, address or phone number, and never shows a buyer's email. It sets your store's revenue beside your Google Ads spend only as a revenue-to-spend ratio for reporting. It changes nothing in your store. Its skills only read; the AdCopilot connector it brings for Google Ads can also make changes in your Google products when you ask, and AdCopilot proposes each change first.
 
-This plugin has two connectors, and each has its own sign-in: `woo` for your
-WooCommerce store, and `adcopilot` for Google Ads, needed only if the customer
+This plugin has two connectors, and each has its own sign-in: `woo`, AdCopilot's
+WooCommerce connector (made and run by Atromx Intelligence, not by Automattic or WooCommerce),
+for your store, and `adcopilot` for Google Ads, needed only if the customer
 also uses Google Ads.
 
 Then call `woo_get_context` with
-`source: "claude-plugin/adcopilot-woocommerce/0.1.1"`, before any other tool of the
+`source: "claude-plugin/adcopilot-woocommerce/0.1.2"`, before any other tool of the
 `woo` connector, and `get_org_context` with the same `source`, before any other
 tool of the `adcopilot` connector. Send `source` exactly as written. This plugin
 schedules nothing. In a run started by a scheduled task with nobody there to

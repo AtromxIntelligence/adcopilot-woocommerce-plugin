@@ -1,10 +1,10 @@
 # AdCopilot for WooCommerce®
 
 WooCommerce® store revenue in your AI client, through AdCopilot. This plugin gives
-Claude the steps to read the WooCommerce store you connect, read only, and to set
+Claude the steps to read the WooCommerce store you connect, without changing it, and to set
 its revenue beside your Google Ads spend as a revenue-to-spend ratio for
 reporting. It works through two connectors: the AdCopilot connector, which reaches
-your Google products, and a WooCommerce connector, which reads your store.
+your Google products, and AdCopilot's WooCommerce connector (`woo`), made and run by Atromx Intelligence, not by Automattic or WooCommerce, which reads your store.
 
 Made by Atromx Intelligence (https://adcopilot.cloud). Not affiliated with or endorsed by Automattic Inc. WooCommerce® and its associated designs are trademarks of Automattic Inc. Not related to other products named AdCopilot.
 
@@ -35,7 +35,7 @@ Made by Atromx Intelligence (https://adcopilot.cloud). Not affiliated with or en
 
 Every skill and command opens with this, once:
 
-> Today this plugin reads the WooCommerce store you connect, read only: sales after refunds, also day by day, refunds, the latest orders with the source your store recorded for each, revenue by that source, the checkout codes your orders used, best-selling products, products that are low or out of stock, and the store's settings. It never reads a buyer's name, address or phone number, and never shows a buyer's email. It sets your store's revenue beside your Google Ads spend only as a revenue-to-spend ratio for reporting. It changes nothing in your store or in Google Ads.
+> Today this plugin reads the WooCommerce store you connect: sales after refunds, also day by day, refunds, the latest orders with the source your store recorded for each, revenue by that source, the checkout codes your orders used, best-selling products, products that are low or out of stock, and the store's settings. It never reads a buyer's name, address or phone number, and never shows a buyer's email. It sets your store's revenue beside your Google Ads spend only as a revenue-to-spend ratio for reporting. It changes nothing in your store. Its skills only read; the AdCopilot connector it brings for Google Ads can also make changes in your Google products when you ask, and AdCopilot proposes each change first.
 
 From the store it never asks for a buyer's name, address, phone number or IP
 address, an order's notes, or its payment link or transaction id. It checks
@@ -123,8 +123,9 @@ Ads is Google's. A figure you give it is labelled as yours.
 - Add store figures to Google figures, convert currencies, or call the ratio
   attribution or a return on the ads. It never says an ad caused a sale.
 - Save store figures in AdCopilot, or pass them to another AdCopilot tool.
-- Change anything in Google Ads, or delete anything: its skills and commands
-  only read.
+- Change anything in Google Ads, or delete anything, from its own skills and
+  commands: they only read. The AdCopilot connector it brings can make changes
+  in your Google products when you ask, each proposed first (see Data).
 - Read more than one store per person.
 
 ## Data
@@ -158,6 +159,8 @@ or write to support@adcopilot.cloud.
 To report a security problem, write to support@adcopilot.cloud rather than opening a public issue.
 
 ## Version
+
+**0.1.2 (2026-12-21)**: wording only. The listing, this README, the `setup` command and the skills say who makes the `woo` connector (AdCopilot's own, made and run by Atromx Intelligence, not by Automattic or WooCommerce), and say exactly what can change: the store's connector only reads, and the AdCopilot connector the plugin also brings can make changes in your Google products when you ask, each proposed first. The skills and commands still only read. What the connectors do is unchanged.
 
 **0.1.1 (2026-12-18)**: wording only. Sign in to `woo` first: this README, the `setup` command and the skills put the store's connector first, and the `adcopilot` sign-in only if you also use Google Ads. `store-revenue-vs-spend` calls `woo_get_context` first and says its Google Ads side needs that sign-in, and a store switches on by itself when it is connected, if the plan allows it. The older approval wording is gone. What the connectors do is unchanged.
 

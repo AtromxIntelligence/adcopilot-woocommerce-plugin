@@ -15,13 +15,13 @@ one figure of AdCopilot's own.
 In your first answer in this conversation, say this once, as written, before
 anything else:
 
-> Today this plugin reads the WooCommerce store you connect, read only: sales after refunds, also day by day, refunds, the latest orders with the source your store recorded for each, revenue by that source, the checkout codes your orders used, best-selling products, products that are low or out of stock, and the store's settings. It never reads a buyer's name, address or phone number, and never shows a buyer's email. It sets your store's revenue beside your Google Ads spend only as a revenue-to-spend ratio for reporting. It changes nothing in your store or in Google Ads.
+> Today this plugin reads the WooCommerce store you connect: sales after refunds, also day by day, refunds, the latest orders with the source your store recorded for each, revenue by that source, the checkout codes your orders used, best-selling products, products that are low or out of stock, and the store's settings. It never reads a buyer's name, address or phone number, and never shows a buyer's email. It sets your store's revenue beside your Google Ads spend only as a revenue-to-spend ratio for reporting. It changes nothing in your store. Its skills only read; the AdCopilot connector it brings for Google Ads can also make changes in your Google products when you ask, and AdCopilot proposes each change first.
 
 Do not repeat it in later answers unless they ask what this plugin can do.
 
 ## Start
 
-Call `woo_get_context` with `source: "claude-plugin/adcopilot-woocommerce/0.1.1"`,
+Call `woo_get_context` with `source: "claude-plugin/adcopilot-woocommerce/0.1.2"`,
 before any other tool of the `woo` connector, and `get_org_context` with the
 same `source`, before any other tool of the `adcopilot` connector, which this
 skill needs for the Google Ads side. Send `source` exactly as written. This
