@@ -6,7 +6,8 @@ description: Connect the customer's WooCommerce store to AdCopilot, check that i
 # Connect a WooCommerce store to AdCopilot
 
 The customer wants AdCopilot to read their WooCommerce store, or wants to know why
-it cannot. The WooCommerce connector is the `woo` entry this plugin brings, at
+it cannot. AdCopilot's WooCommerce connector, made and run by Atromx Intelligence and
+not by Automattic or WooCommerce, is the `woo` entry this plugin brings, at
 `https://mcp.adcopilot.cloud/woocommerce/mcp`. It is not the AdCopilot connector
 for Google: it has its own sign-in, its own front door and its own tools, and the
 store itself is connected in AdCopilot, on the store's own page, not in this AI
@@ -17,14 +18,14 @@ client.
 In your first answer in this conversation, say this once, as written, before
 anything else:
 
-> Today this plugin reads the WooCommerce store you connect, read only: sales after refunds, also day by day, refunds, the latest orders with the source your store recorded for each, revenue by that source, the checkout codes your orders used, best-selling products, products that are low or out of stock, and the store's settings. It never reads a buyer's name, address or phone number, and never shows a buyer's email. It sets your store's revenue beside your Google Ads spend only as a revenue-to-spend ratio for reporting. It changes nothing in your store or in Google Ads.
+> Today this plugin reads the WooCommerce store you connect: sales after refunds, also day by day, refunds, the latest orders with the source your store recorded for each, revenue by that source, the checkout codes your orders used, best-selling products, products that are low or out of stock, and the store's settings. It never reads a buyer's name, address or phone number, and never shows a buyer's email. It sets your store's revenue beside your Google Ads spend only as a revenue-to-spend ratio for reporting. It changes nothing in your store. Its skills only read; the AdCopilot connector it brings for Google Ads can also make changes in your Google products when you ask, and AdCopilot proposes each change first.
 
 Do not repeat it in later answers unless they ask what this plugin can do.
 
 ## Start
 
 Call `woo_get_context` first, before any other WooCommerce tool, with
-`source: "claude-plugin/adcopilot-woocommerce/0.1.1"`. Send `source` exactly as
+`source: "claude-plugin/adcopilot-woocommerce/0.1.2"`. Send `source` exactly as
 written. This plugin schedules nothing. In a run started by a scheduled task with
 nobody there to answer, send `source: "claude-scheduled"` instead and change
 nothing. It reads AdCopilot's own records, never the store, and is never counted

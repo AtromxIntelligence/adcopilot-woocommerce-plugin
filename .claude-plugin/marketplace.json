@@ -1,6 +1,6 @@
 {
   "name": "adcopilot-woocommerce-plugin",
-  "description": "AdCopilot for WooCommerce®: your store's sales, refunds, recorded order sources, best sellers, checkout codes used and low stock, read only, beside your Google Ads spend for reporting. Made by Atromx Intelligence, not by Automattic or WooCommerce.",
+  "description": "AdCopilot for WooCommerce®: your store's sales, refunds, recorded order sources, best sellers, checkout codes used and low stock, beside your Google Ads spend for reporting. It changes nothing in your store; AdCopilot's Google connector, which it also brings, can make changes in Google Ads when you ask, each proposed first. Made by Atromx Intelligence, not by Automattic or WooCommerce.",
   "owner": {
     "name": "Atromx Intelligence",
     "url": "https://adcopilot.cloud"
@@ -9,7 +9,7 @@
     {
       "name": "adcopilot-woocommerce",
       "source": "./",
-      "description": "Reads the WooCommerce® store you connect, read only: sales after refunds, also day by day, refunds, recent orders with the source your store recorded, revenue by that source, best-selling products, the checkout codes orders used and products low on stock, and sets store revenue beside Google Ads spend for reporting. It changes nothing in your store.",
+      "description": "Reads the WooCommerce® store you connect: sales after refunds, also day by day, refunds, recent orders with the source your store recorded, revenue by that source, best-selling products, the checkout codes orders used and products low on stock, and sets store revenue beside Google Ads spend for reporting. It changes nothing in your store. The AdCopilot connector it also brings can make changes in your Google products when you ask, each proposed first. Made by Atromx Intelligence, not by Automattic or WooCommerce.",
       "category": "Marketing"
     }
   ]
